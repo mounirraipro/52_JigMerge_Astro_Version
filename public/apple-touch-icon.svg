@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">JigMerge icon</title>
+  <rect width="180" height="180" rx="40" fill="#2f6b45"/>
+  <rect x="35" y="34" width="51" height="51" rx="12" fill="#ec5b2b"/>
+  <rect x="94" y="34" width="51" height="51" rx="12" fill="#f8d073"/>
+  <rect x="35" y="93" width="51" height="51" rx="12" fill="#f8d073"/>
+  <rect x="94" y="93" width="51" height="51" rx="12" fill="#fff7eb"/>
+  <path d="M70 70h36M108 93v-23" fill="none" stroke="#2f6b45" stroke-width="10" stroke-linecap="round"/>
+</svg>

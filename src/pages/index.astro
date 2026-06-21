@@ -1,0 +1,280 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { articles } from "@/data/articles";
+import { categories, totalPuzzleCount } from "@/data/gameData";
+import { externalGames } from "@/data/externalGames";
+import { siteConfig } from "@/data/siteConfig";
+import { brandAccentClass, getCategoryAccentClass } from "@/data/accentClasses";
+
+const recentPosts = articles.slice(0, 3);
+const featuredCategories = categories.slice(0, 7);
+const categoryNames = categories.map((category) => category.name).join(", ");
+const homeBentoGames = [
+  {
+    href: "/play/",
+    title: "JigMerge Online",
+    shortTitle: "JigMerge",
+    category: "Now playing",
+    thumbnail: categories[0]?.preview ?? "/game-thumbs/jigmerge.svg",
+    accentClass: brandAccentClass,
+  },
+  ...externalGames.map((game) => ({
+    href: `/games/${game.slug}/`,
+    title: game.title,
+    shortTitle: game.shortTitle,
+    category: game.category,
+    thumbnail: game.thumbnail,
+    accentClass: game.accentClass,
+  })),
+].slice(0, 8);
+const homeBentoLeft = homeBentoGames.slice(0, 4);
+const homeBentoRight = homeBentoGames.slice(4, 8);
+
+const faqItems = [
+  ["What is JigMerge?", "JigMerge is a free browser puzzle game where you swap image tiles, restore the picture, and use merged groups as progress markers."],
+  ["How do you play JigMerge online?", "Choose a collection, preview the image, then swap square tiles into stronger positions. Correct neighboring tiles merge into larger groups as the image comes back together."],
+  ["Is JigMerge free?", "Yes. JigMerge is free to play online with no download, no account, and no app install required."],
+  ["Does JigMerge work on mobile?", "Yes. JigMerge works in modern desktop, tablet, and mobile browsers, although larger expert boards are easier to read on wider screens."],
+  ["How many JigMerge puzzles are included?", `This version includes ${totalPuzzleCount} boards across ${categories.length} collections: ${categoryNames}.`],
+];
+
+const homeStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: "JigMerge",
+    alternateName: ["JigMerge Online", "Jig Merge", "JigMerge puzzle"],
+    url: `${siteConfig.siteUrl}/`,
+    image: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).href,
+    description: siteConfig.description,
+    applicationCategory: "Game",
+    gamePlatform: ["Web browser", "Desktop", "Mobile", "Tablet"],
+    genre: ["Tile merge puzzle", "Picture puzzle", "Jigsaw puzzle"],
+    operatingSystem: "Any modern browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.publisherName,
+      url: siteConfig.siteUrl,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description} structuredData={homeStructuredData}>
+  <section class="hero-play">
+    <div class="home-game-lobby">
+      <div class="game-bento-grid game-bento-grid-side" aria-label="Games you can play">
+        {homeBentoLeft.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={game.href}>
+            <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="hero-game">
+        <iframe src="/game/index.html" title="Play JigMerge" loading="eager" allow="autoplay; fullscreen *" allowfullscreen></iframe>
+      </div>
+      <div class="game-bento-grid game-bento-grid-side" aria-label="More games">
+        {homeBentoRight.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={game.href}>
+            <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-copy-main">
+        <p class="eyebrow">Instant play</p>
+        <h1>JigMerge Online</h1>
+        <p>Play JigMerge free in your browser. Swap picture tiles, merge correct neighbors, and restore each board across 19 puzzle collections.</p>
+        <a class="text-link hero-note" href="/how-to-play/">Learn the rules</a>
+      </div>
+      <div class="hero-play-panel">
+        <div class="hero-panel-top">
+          <span>No download</span>
+          <strong>Start a visual puzzle.</strong>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Full Screen</a>
+          <a class="secondary-action" href="/games/">More Games</a>
+        </div>
+        <dl class="stat-row">
+          <div><dt>{totalPuzzleCount}</dt><dd>Boards</dd></div>
+          <div><dt>{categories.length}</dt><dd>Collections</dd></div>
+          <div><dt>{articles.length}</dt><dd>Guides</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-search-intent">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">JigMerge guide</p>
+        <h2>Swap, merge, and rebuild the picture.</h2>
+      </div>
+      <p>JigMerge combines the calm satisfaction of image restoration with the tactical clarity of a grid-based tile puzzle.</p>
+    </div>
+    <div class="process-strip">
+      <article>
+        <span>Free</span>
+        <h3>Browser play</h3>
+        <p>Open <a href="/play/">JigMerge online</a> and start a board instantly. There is no app store, installer, or sign-up flow.</p>
+      </article>
+      <article>
+        <span>Visual</span>
+        <h3>Square tiles</h3>
+        <p>Every board starts as a scrambled picture. Read colors, object edges, and texture clues to move tiles into the right region.</p>
+      </article>
+      <article>
+        <span>Merge</span>
+        <h3>Smart progress</h3>
+        <p>Correct neighbors merge into larger groups, so each good placement makes the puzzle easier to understand.</p>
+      </article>
+      <article>
+        <span>Explore</span>
+        <h3>Helpful paths</h3>
+        <p>Read the <a href="/how-to-play/">how to play guide</a>, browse <a href="/categories/">collections</a>, or open the <a href="/blog/">JigMerge blog</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-section home-worlds">
+    <div class="home-section-head">
+      <p class="eyebrow">Collections</p>
+      <h3>{categories.length} puzzle collections.</h3>
+      <p>Start with compact 3x3 boards, move into 6x6 classics, then try larger expert runs.</p>
+    </div>
+    <div class="world-showcase">
+      <a class:list={["world-feature", getCategoryAccentClass(featuredCategories[0].name)]} href={`/categories/${featuredCategories[0].slug}/`}>
+        <img src={featuredCategories[0].preview} alt={`${featuredCategories[0].name} JigMerge collection preview`} width="640" height="360" loading="lazy" />
+        <div>
+          <span>{featuredCategories[0].name}</span>
+          <strong>Begin with Starter boards.</strong>
+          <small>{featuredCategories[0].puzzleCount} puzzles in this collection</small>
+        </div>
+      </a>
+      <div class="world-stack">
+        {featuredCategories.slice(1).map((category) => (
+          <a class:list={["world-card", getCategoryAccentClass(category.name)]} href={`/categories/${category.slug}/`}>
+            <img src={category.preview} alt={`${category.name} JigMerge collection preview`} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{category.name}</span>
+              <small>{category.puzzleCount} boards</small>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-process">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h3>Simple moves. Clear progress.</h3>
+      </div>
+      <p>Four steps from scattered tiles to a complete picture.</p>
+    </div>
+    <div class="process-strip">
+      <article><span>01</span><h3>Preview</h3><p>Study the complete image before the board shuffles.</p></article>
+      <article><span>02</span><h3>Swap</h3><p>Move square tiles using color, lines, and texture as clues.</p></article>
+      <article><span>03</span><h3>Merge</h3><p>Correct neighbors join into groups and become stable anchors.</p></article>
+      <article><span>04</span><h3>Finish</h3><p>Restore the image, then try a harder collection or a cleaner solve.</p></article>
+    </div>
+  </section>
+
+  <section class="home-section home-blog">
+    <div class="blog-editorial">
+      <div class="home-section-head">
+        <p class="eyebrow">From the blog</p>
+        <h3>Sharper puzzle thinking.</h3>
+        <p>Long-form JigMerge articles for strategy, focus, family play, and browser puzzle discovery.</p>
+        <a class="text-link" href="/blog/">Browse all articles</a>
+      </div>
+      <div class="blog-board">
+        <a class="editorial-card editorial-card-featured" href={`/blog/${recentPosts[0].slug}/`}>
+          <span>{recentPosts[0].category}</span>
+          <h3>{recentPosts[0].title}</h3>
+          <p>{recentPosts[0].description}</p>
+          <small>{recentPosts[0].readTime}</small>
+        </a>
+        <div class="article-rail">
+          {recentPosts.slice(1).map((post) => (
+            <a class="editorial-card editorial-card-row" href={`/blog/${post.slug}/`}>
+              <span>{post.category}</span>
+              <h3>{post.title}</h3>
+              <small>{post.readTime}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-faq">
+    <div class="faq-layout">
+      <div class="faq-cardlet">
+        <p class="eyebrow">FAQ</p>
+        <h3>Quick answers.</h3>
+        <p>Need the short version before playing?</p>
+      </div>
+      <div class="faq-list" data-faq-list>
+        {faqItems.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <div>
+      <p class="eyebrow">Ready?</p>
+      <h3>Open a puzzle and start solving.</h3>
+    </div>
+    <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play JigMerge</a>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll("[data-faq-list]").forEach((list) => {
+        list.querySelectorAll("details").forEach((item) => {
+          item.addEventListener("toggle", () => {
+            if (!item.open) return;
+            list.querySelectorAll("details[open]").forEach((other) => {
+              if (other !== item) other.open = false;
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

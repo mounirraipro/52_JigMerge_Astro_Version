@@ -1,0 +1,22 @@
+---
+import LevelCollectionPage from "@/components/LevelCollectionPage.astro";
+import { gameCollections } from "@/data/gameData";
+
+const expertLevels = gameCollections
+  .filter((collection) => collection.difficulty === "Expert")
+  .flatMap((collection) => collection.levels.map((level) => ({ category: collection, level })));
+---
+
+<LevelCollectionPage
+  title="Expert Puzzle Games"
+  description="Challenge yourself with Expert JigMerge puzzles online, built for visual memory, tile-merge strategy, and focused browser play."
+  eyebrow="Expert Puzzles"
+  heading="Larger boards for deeper focus."
+  intro="These Expert collections reward patient visual memory, careful region building, and fewer guesses as each board grows."
+  levels={expertLevels.map(({ category, level }) => ({ categoryName: category.name, categoryColor: category.color, level }))}
+  notes={[
+    "Expert collections introduce larger 9x9 boards and more ambiguous visual zones.",
+    "These boards are best when you want a slower, more deliberate solve.",
+    "Study the image first, build reliable anchors, then let merged groups simplify the finish."
+  ]}
+/>

@@ -1,0 +1,14 @@
+---
+import CategoryPage from "@/components/CategoryPage.astro";
+import { categories } from "@/data/gameData";
+
+export const getStaticPaths = () =>
+  categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { slug: category.slug },
+  }));
+
+const { slug } = Astro.props;
+---
+
+<CategoryPage slug={slug} />

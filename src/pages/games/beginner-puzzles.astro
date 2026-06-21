@@ -1,0 +1,22 @@
+---
+import LevelCollectionPage from "@/components/LevelCollectionPage.astro";
+import { gameCollections } from "@/data/gameData";
+
+const beginnerLevels = gameCollections
+  .filter((collection) => collection.difficulty === "Starter")
+  .flatMap((collection) => collection.levels.map((level) => ({ category: collection, level })));
+---
+
+<LevelCollectionPage
+  title="Beginner Puzzle Games"
+  description="Start with beginner JigMerge puzzles online using compact grids, clear visual anchors, and relaxing browser-based tile merge play."
+  eyebrow="Beginner Puzzles"
+  heading="Start with clean, readable grids."
+  intro="These Starter JigMerge collections are the best place to learn the swap-and-merge rhythm before trying the larger boards."
+  levels={beginnerLevels.map(({ category, level }) => ({ categoryName: category.name, categoryColor: category.color, level }))}
+  notes={[
+    "Starter collections are ideal for learning how tile groups merge.",
+    "Use these puzzles for quick sessions, warm-ups, or younger players.",
+    "No account or download is required; the full game runs in the browser."
+  ]}
+/>

@@ -1,0 +1,136 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCategoryAccentClass } from "@/data/accentClasses";
+import { categories, totalPuzzleCount } from "@/data/gameData";
+import { externalGames } from "@/data/externalGames";
+import { siteConfig } from "@/data/siteConfig";
+
+const gameSrc = `/game/index.html${Astro.url.search}`;
+const playSteps = [
+  ["1", "Preview", "Study the full image before it scatters."],
+  ["2", "Swap", "Move tiles into stronger regions."],
+  ["3", "Merge", "Use correct groups as anchors."],
+];
+
+const tips = [
+  "Start with distinctive colors, corners, and object edges.",
+  "Build from merged groups instead of guessing across the board.",
+  "Choose Starter, Classic, or Expert collections based on your available focus.",
+];
+const relatedGames = externalGames.slice(0, 4);
+---
+
+<BaseLayout
+  title={`Play ${siteConfig.name} Online`}
+  description={`Play ${siteConfig.name} online free in your browser. Swap picture tiles, merge correct groups, and solve ${totalPuzzleCount} boards with no download.`}
+>
+  <section class="play-stage" id="top">
+    <div class="play-stage-bg" aria-hidden="true"></div>
+    <div class="play-shell" data-game-shell>
+      <iframe src={gameSrc} title="JigMerge game" allow="autoplay; fullscreen *" allowfullscreen></iframe>
+      <div class="play-float-controls">
+        <button type="button" data-share-game aria-label="Share game">
+          <span>Share</span>
+        </button>
+        <button type="button" data-fullscreen-game aria-label="Fullscreen game">
+          <span>Fullscreen</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="play-info-section">
+    <div class="play-info-head">
+      <p class="eyebrow">Play online</p>
+      <h1>JigMerge in your browser.</h1>
+      <p>Free, instant, and built for visual puzzle sessions across {categories.length} collections.</p>
+    </div>
+    <div class="play-step-grid">
+      {playSteps.map(([number, title, text]) => (
+        <article>
+          <span>{number}</span>
+          <strong>{title}</strong>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="play-info-section play-split-section">
+    <div>
+      <p class="eyebrow">Collections</p>
+      <p class="play-panel-title">Pick your board size.</p>
+      <div class="play-category-pills">
+        {categories.map((category) => <a class={getCategoryAccentClass(category.name)} href={`/categories/${category.slug}/`}>{category.name}</a>)}
+      </div>
+    </div>
+    <div class="play-tip-panel">
+      <p class="eyebrow">Tips</p>
+      <ul>
+        {tips.map((tip) => <li>{tip}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="play-info-section" aria-labelledby="related-games-title">
+    <div class="section-head">
+      <h2 id="related-games-title">Related games.</h2>
+    </div>
+    <div class="games-feature-rail" aria-label="Related puzzle games">
+      {relatedGames.map((game) => (
+        <a class:list={["games-feature-link", game.accentClass]} href={`/games/${game.slug}/`}>
+          <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="640" height="360" loading="lazy" />
+          <div>
+            <span>{game.category}</span>
+            <strong>{game.shortTitle}</strong>
+          </div>
+          <small>Related pick</small>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="play-info-section seo-copy-section" aria-labelledby="play-page-guide">
+    <div class="section-head">
+      <h2 id="play-page-guide">Play guide.</h2>
+    </div>
+    <div class="seo-copy-grid">
+      <article class="seo-copy-card seo-copy-wide">
+        <h3>What makes JigMerge different</h3>
+        <p>JigMerge uses square picture tiles and a visible merge mechanic. Instead of dragging irregular pieces around a table, you restore the picture inside a clean grid. Correct neighboring tiles merge into larger groups, which turns solved sections into useful anchors for the rest of the board.</p>
+      </article>
+      <article class="seo-copy-card">
+        <h3>How to start a strong solve</h3>
+        <p>Use the preview to remember corners, strong color blocks, object edges, and textures. After the board shuffles, move tiles by region first. Exact placement gets easier once a few groups have merged and the picture has stable reference points.</p>
+      </article>
+      <article class="seo-copy-card">
+        <h3>Best sessions</h3>
+        <p>Use Starter collections for quick breaks, Classic collections for steady focus, and Expert collections for longer visual memory challenges. The game runs in the browser, so you can play from desktop, tablet, or phone without installing an app.</p>
+      </article>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const shell = document.querySelector("[data-game-shell]");
+      const iframe = shell?.querySelector("iframe");
+      const fullscreen = document.querySelector("[data-fullscreen-game]");
+      const share = document.querySelector("[data-share-game]");
+      if (iframe && location.search) iframe.setAttribute("src", `/game/index.html${location.search}`);
+      fullscreen?.addEventListener("click", async () => {
+        const active = document.fullscreenElement;
+        if (active) {
+          await document.exitFullscreen?.();
+          return;
+        }
+        await (iframe?.requestFullscreen?.() ?? shell?.requestFullscreen?.());
+      });
+      share?.addEventListener("click", async () => {
+        const data = { title: "JigMerge", text: "Play JigMerge online.", url: location.href };
+        try {
+          if (navigator.share) await navigator.share(data);
+          else await navigator.clipboard?.writeText(location.href);
+        } catch {}
+      });
+    })();
+  </script>
+</BaseLayout>

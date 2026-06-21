@@ -1,0 +1,55 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCategoryAccentClass } from "@/data/accentClasses";
+import { getCategoryBySlug } from "@/data/gameData";
+
+type Props = {
+  slug: string;
+};
+
+const { slug } = Astro.props;
+const category = getCategoryBySlug(slug);
+if (!category) throw new Error(`Missing collection: ${slug}`);
+const accentClass = getCategoryAccentClass(category.name);
+const seoTitle = `${category.name} JigMerge Collection`;
+const seoDescription = `${category.description} Play ${category.puzzleCount} browser puzzle boards in this ${category.gridLabel} JigMerge collection.`;
+---
+
+<BaseLayout title={seoTitle} description={seoDescription}>
+  <section class="listing-shell">
+    <header class="listing-header">
+      <p class="eyebrow">JigMerge Collection</p>
+      <h1>{category.name}.</h1>
+      <p>{category.longDescription}</p>
+    </header>
+    <div class="level-grid">
+      {category.levels.map((level) => (
+        <a class:list={["level-card", accentClass]} href={level.playHref}>
+          <img src={level.thumbnail} alt={`${level.title} thumbnail`} width="640" height="360" loading="lazy" />
+          <strong>{level.title}</strong>
+          <span>{level.gridSize} - {level.difficulty} - Open {level.title.split(" ").slice(-2).join(" ")}</span>
+        </a>
+      ))}
+    </div>
+
+    <section class="seo-copy-section" aria-labelledby={`${category.slug}-guide`}>
+      <div class="section-head">
+        <h2 id={`${category.slug}-guide`}>{category.name} guide.</h2>
+      </div>
+      <div class="seo-copy-grid">
+        <article class="seo-copy-card seo-copy-wide">
+          <h3>Collection overview</h3>
+          <p>{category.longDescription} The collection contains {category.puzzleCount} boards split into {category.sets.length} quick entry sets so players can jump into a specific part of the collection without browsing the full in-game wall first.</p>
+        </article>
+        <article class="seo-copy-card">
+          <h3>Board size</h3>
+          <p>This collection uses a {category.gridLabel} board. {category.difficulty === "Starter" ? "That compact format is ideal for learning anchors, swaps, and group merging." : category.difficulty === "Classic" ? "That fuller layout is built for steady sessions and more deliberate memory work." : "That larger layout is best for deeper focus, slower decisions, and patient group building."}</p>
+        </article>
+        <article class="seo-copy-card">
+          <h3>Solving approach</h3>
+          <p>Study the preview first, move tiles by region, and protect every merged group as soon as it forms. The larger the board feels, the more useful it becomes to build from stable anchors instead of chasing single tiles across the grid.</p>
+        </article>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">JigMerge collection thumbnail</title>
+  <desc id="desc">A warm puzzle board thumbnail for JigMerge collections.</desc>
+  <rect width="640" height="360" rx="28" fill="#fff7eb"/>
+  <rect x="36" y="36" width="568" height="288" rx="22" fill="#2f6b45"/>
+  <g transform="translate(110 62)">
+    <rect x="0" y="0" width="94" height="94" rx="16" fill="#ec5b2b"/>
+    <rect x="106" y="0" width="94" height="94" rx="16" fill="#f8d073"/>
+    <rect x="212" y="0" width="94" height="94" rx="16" fill="#7e9e62"/>
+    <rect x="318" y="0" width="94" height="94" rx="16" fill="#fff7eb"/>
+    <rect x="0" y="106" width="94" height="94" rx="16" fill="#f8d073"/>
+    <rect x="106" y="106" width="94" height="94" rx="16" fill="#fff7eb"/>
+    <rect x="212" y="106" width="94" height="94" rx="16" fill="#ec5b2b"/>
+    <rect x="318" y="106" width="94" height="94" rx="16" fill="#7e9e62"/>
+  </g>
+  <path d="M452 251c35-18 70-18 105 0" fill="none" stroke="#f8d073" stroke-width="16" stroke-linecap="round"/>
+  <text x="112" y="304" fill="#fff7eb" font-family="Arial, sans-serif" font-size="44" font-weight="800">JigMerge</text>
+</svg>

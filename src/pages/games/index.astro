@@ -1,0 +1,119 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { externalGames } from "@/data/externalGames";
+import { categories } from "@/data/gameData";
+import { brandAccentClass } from "@/data/accentClasses";
+
+const mainGameThumbnail = categories[0]?.preview ?? "/game-thumbs/jigmerge.svg";
+
+const featuredGames = [
+  {
+    href: "/play/",
+    title: "JigMerge Online",
+    shortTitle: "JigMerge",
+    category: "Main game",
+    description: "Swap picture tiles, merge correct groups, and restore the full puzzle image.",
+    thumbnail: mainGameThumbnail,
+    accentClass: brandAccentClass,
+  },
+  ...externalGames.slice(0, 3).map((game) => ({
+    href: `/games/${game.slug}/`,
+    title: game.title,
+    shortTitle: game.shortTitle,
+    category: game.category,
+    description: game.description,
+    thumbnail: game.thumbnail,
+    accentClass: game.accentClass,
+  })),
+];
+
+const directoryGames = [
+  {
+    href: "/play/",
+    title: "JigMerge Online",
+    shortTitle: "JigMerge",
+    category: "Visual puzzle",
+    description: "The main JigMerge experience with image tiles, merged groups, and calm visual solving.",
+    thumbnail: mainGameThumbnail,
+    accentClass: brandAccentClass,
+  },
+  ...externalGames.map((game) => ({
+    href: `/games/${game.slug}/`,
+    title: game.title,
+    shortTitle: game.shortTitle,
+    category: game.category,
+    description: game.description,
+    thumbnail: game.thumbnail,
+    accentClass: game.accentClass,
+  })),
+];
+---
+
+<BaseLayout title="Free Online Games" description="Play JigMerge and more free online browser games, including card games, tile puzzles, word games, logic games, and arcade puzzle favorites.">
+  <section class="games-directory">
+    <header class="games-directory-hero">
+      <div>
+        <h1>Free browser games.</h1>
+        <p>Play JigMerge and a focused library of puzzle, card, word, tile, and logic games. No downloads, no account setup, just clean browser play.</p>
+      </div>
+      <a class="games-directory-action" href="/play/"><span></span>Play JigMerge</a>
+    </header>
+
+    <div class="games-feature-rail" aria-label="Featured games">
+      {featuredGames.map((game, index) => (
+        <a class:list={["games-feature-link", game.accentClass]} href={game.href}>
+          <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="640" height="360" loading="lazy" />
+          <div>
+            <span>{game.category}</span>
+            <strong>{game.shortTitle}</strong>
+          </div>
+          <small>{index === 0 ? "Start here" : "Related pick"}</small>
+        </a>
+      ))}
+    </div>
+
+    <section class="games-directory-main" aria-labelledby="games-directory-title">
+      <div class="games-directory-intro">
+        <h2 id="games-directory-title">Choose a game</h2>
+        <p>{directoryGames.length} browser games selected for visual puzzle players, quick breaks, and low-friction play.</p>
+      </div>
+
+      <div class="games-directory-list">
+        {directoryGames.map((game, index) => (
+          <a class:list={["games-directory-row", game.accentClass]} href={game.href}>
+            <span class="games-directory-number">{String(index + 1).padStart(2, "0")}</span>
+            <img src={game.thumbnail} alt={`${game.title} thumbnail`} width="320" height="180" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <h3>{game.title}</h3>
+              <p>{game.description}</p>
+            </div>
+            <span class="games-directory-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="games-guide-strip" aria-labelledby="games-library-guide">
+      <h3 id="games-library-guide">Game library guide</h3>
+      <div>
+        <article>
+          <h3>Free browser games in one place</h3>
+          <p>The games library brings together JigMerge and a focused set of free online games that work directly in the browser. The goal is to keep every game easy to open, easy to understand, and useful for quick sessions without downloads or account setup. Players can switch from visual tile puzzles to card games, word games, number logic, arcade aiming, or board-clearing puzzles while staying inside the same clean site structure.</p>
+        </article>
+        <article>
+          <h3>How to choose a game</h3>
+          <p>Choose JigMerge when you want image-based tile merging, Solitaire Classic or 4 Color Card Game for card play, Mahjong Connect for tile matching, Word Search for vocabulary focus, Bubble Shooter for quick arcade decisions, Block Puzzle for spatial planning, and Sudoku for pure logic. Each page includes the playable iframe plus supporting tips so visitors understand the rules before they begin.</p>
+        </article>
+        <article>
+          <h3>Why no-download play matters</h3>
+          <p>Browser games are useful because they remove friction. You can open a page, play immediately, and leave without installing software. That matters for players on shared computers, mobile devices, school laptops, or work breaks. These pages are built as static Astro routes, which also helps crawlers discover each game page and understand the topic clearly.</p>
+        </article>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

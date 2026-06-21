@@ -1,0 +1,46 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCategoryAccentClass } from "@/data/accentClasses";
+import { categories, totalPuzzleCount } from "@/data/gameData";
+
+const collectionNames = categories.map((category) => category.name).join(", ");
+---
+
+<BaseLayout title="JigMerge Collections" description={`Browse ${categories.length} JigMerge collections including ${collectionNames}, then play ${totalPuzzleCount} free tile merge puzzle boards online.`}>
+  <section class="listing-shell">
+    <header class="listing-header">
+      <p class="eyebrow">Puzzle Collections</p>
+      <h1>{categories.length} JigMerge collections.</h1>
+      <p>Browse every numbered collection in the browser game, from compact Starter boards to larger Expert puzzle runs.</p>
+    </header>
+    <div class="category-grid">
+      {categories.map((category) => (
+        <a class:list={["media-card", getCategoryAccentClass(category.name)]} href={`/categories/${category.slug}/`}>
+          <img src={category.preview} alt={`${category.name} JigMerge collection preview`} width="640" height="360" loading="lazy" />
+          <span>{category.name}</span>
+          <small>{category.puzzleCount} boards - {category.gridLabel}</small>
+        </a>
+      ))}
+    </div>
+
+    <section class="seo-copy-section" aria-labelledby="category-guide">
+      <div class="section-head">
+        <h2 id="category-guide">Collection guide.</h2>
+      </div>
+      <div class="seo-copy-grid">
+        <article class="seo-copy-card seo-copy-wide">
+          <h3>Choose a JigMerge collection</h3>
+          <p>JigMerge collections organize the puzzle library by board size and progression. Collections 01 through 07 are compact Starter boards, Collections 08 through 13 use Classic 6x6 layouts, and Collections 14 through 19 move into larger Expert boards for deeper focus.</p>
+        </article>
+        <article class="seo-copy-card">
+          <h3>How collections affect difficulty</h3>
+          <p>Difficulty is not only about the image. Board size changes how much visual memory you need to hold at once. Smaller boards are great for fast clears, while larger boards reward patient region sorting and careful use of merged groups.</p>
+        </article>
+        <article class="seo-copy-card">
+          <h3>Best way to browse</h3>
+          <p>Start with a Starter collection if you are new, then move into Classic boards once the swap-and-merge rhythm feels natural. Use Expert collections when you want a slower session that asks for stronger memory and planning.</p>
+        </article>
+      </div>
+    </section>
+  </section>
+</BaseLayout>
